@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BACKGROUND IMAGE ===== */
+#bg-image{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-3;
+    animation:bgFloat 20s ease-in-out infinite;
+}
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    color:#6a0dad;
+    overflow:hidden;
+}
+
+/* Pulse animation for title */
+.pulse{
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+/* Buttons */
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+    z-index:10;
+}
+
+#yes{
+    background:#8a2be2;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#8a2be2;
+    position:absolute;
+}
+
+/* Question text */
+#question {
+    font-family: 'Pacifico', cursive; /* handwriting */
+    color: #E0218A; /* hot pink */
+    font-size:48px;
+    text-shadow:0 0 20px rgba(255,105,180,0.8);
+}
+
+/* YES message text */
+#message {
+    font-family: 'Dancing Script', cursive; /* smaller handwriting */
+    color: #Eo218A; /* deep hot pink */
+    font-size: 20px;
+    text-shadow:0 0 12px rgba(255,20,147,0.7);
+    margin-top: 10px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 0.8s ease;
+    position: relative;
+    z-index: 20;
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    animation:floatUp 7s linear infinite;
+    pointer-events:none;
+}
+@keyframes floatUp{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* Love letter */
+#letter{
+    display:none;
+    position:fixed;
+    bottom:30px;
+    right:20px;
+    background:white;
+    color:#8a2be2;
+    padding:20px;
+    border-radius:20px;
+    width:320px;
+    z-index:30;
+    box-shadow:0 0 30px rgba(138,43,226,0.6);
+    opacity:0;
+    transition:opacity 0.5s;
+}
+
+/* Slideshow */
+#slideshow{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    z-index:1;
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.8s ease;
+}
+
+#slideshow img{
+    width:300px;
+    height:300px;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(138,43,226,0.7);
+    object-fit:cover;
+}
+
+/* Show */
+.show{
+    opacity:1 !important;
+    transform:scale(1) !important;
+}
+
+/* Content */
+#content{
+    position:relative;
+    z-index:10;
+    margin-top:15vh;
+}
+
+/* Background float animation */
+@keyframes bgFloat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<img id="bg-image" src="bb.jpg" alt="our picture">
+
+<!-- CONTENT -->
+<div id="content">
+    <h1 id="title">
+        🤍 <span id="question">Ianpot, Will you be my date this Valentine's day?</span> 🤍
+    </h1>
+
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 💔</button>
+
+    <div id="message"></div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="ianpot.mp3">
+</audio>
+
+<!-- LOVE LETTER -->
+<div id="letter">
+    <h3>💌 For You</h3>
+    <p>
+        Thank you for clicking YES. I love you my one and only patootiecakes.
+        Happy Valentine's my baby 💜
+    </p>
+</div>
+
+<!-- SLIDESHOW -->
+<div id="slideshow">
+    <img id="slide" src="patootie.jpg">
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const msg=document.getElementById("message");
+const music=document.getElementById("music");
+const letter=document.getElementById("letter");
+const title=document.getElementById("title");
+const slideshow=document.getElementById("slideshow");
+
+/* No button runs away */
+no.addEventListener("mouseover",()=>{
+    no.style.left=Math.random()*70+"vw";
+    no.style.top=Math.random()*50+"vh";
+});
+
+/* YES click */
+yes.addEventListener("click",()=>{
+    msg.innerHTML="Yehey!! See youuu!! 💜 ";
+    music.play();
+    title.classList.add("pulse");
+
+    msg.classList.add("show");
+    slideshow.classList.add("show");
+
+    letter.style.display="block";
+    setTimeout(()=>letter.style.opacity=1,100);
+
+    setTimeout(()=>{
+        letter.style.opacity=0;
+        setTimeout(()=>letter.style.display="none",800);
+    },5000);
+});
+
+/* Hearts */
+function heart(){
+    let h=document.createElement("div");
+    h.innerHTML="💜";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*25)+"px";
+    h.style.filter="drop-shadow(0 0 10px violet)";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,220);
+
+/* Slideshow */
+const pics=["babe.jpg","patootie.jpg","honeybunch.jpg","bbq.jpg","s.jpg","h.jpg","i.jpg","n.jpg"];
+let i=0;
+setInterval(()=>{
+    i=(i+1)%pics.length;
+    document.getElementById("slide").src=pics[i];
+},2000);
+</script>
+
+</body>
+</html>
